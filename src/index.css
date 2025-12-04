@@ -1,0 +1,138 @@
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+.flip-clock-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 1.5vw;
+    padding: 20px;
+    background-color: #222;
+    height: 100vh;
+    width: 100vw;
+    overflow: hidden;
+}
+
+.flip-unit {
+    position: relative;
+    width: 18vw;
+    height: 27vw;
+    max-width: 140px;
+    max-height: 210px;
+
+    background-color: #333;
+    border-radius: 6px;
+
+    font-size: 16vw;
+    line-height: 27vw;
+    font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    font-weight: bold;
+    text-align: center;
+    color: #ddd;
+
+    perspective: 400px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
+}
+
+@media (min-width: 800px) {
+    .flip-unit {
+        width: 120px;
+        height: 180px;
+        font-size: 110px;
+        line-height: 180px;
+    }
+
+    .flip-clock-container {
+        gap: 15px;
+    }
+}
+
+.upper-card, .lower-card {
+    position: absolute;
+    left: 0;
+    width: 100%;
+    height: 50%;
+    overflow: hidden;
+    background-color: #333;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+}
+
+.upper-card {
+    top: 0;
+    border-top-left-radius: 6px;
+    border-top-right-radius: 6px;
+    transform-origin: 50% 100%;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.3);
+}
+
+.upper-card span {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 200%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.lower-card {
+    bottom: 0;
+    border-bottom-left-radius: 6px;
+    border-bottom-right-radius: 6px;
+    transform-origin: 50% 0;
+    border-top: 1px solid rgba(0, 0, 0, 0.3);
+}
+
+.lower-card span {
+    position: absolute;
+    top: -100%;
+    left: 0;
+    width: 100%;
+    height: 200%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.flip-card-front {
+    z-index: 2;
+    transform: rotateX(0deg);
+}
+
+.flip-card-back {
+    z-index: 1;
+    transform: rotateX(180deg);
+}
+
+.flipping .flip-card-front {
+    animation: flipDownFront 0.6s ease-in-out forwards;
+}
+
+.flipping .flip-card-back {
+    z-index: 3;
+    animation: flipDownBack 0.6s ease-in-out forwards;
+}
+
+@keyframes flipDownFront {
+    0% {
+        transform: rotateX(0deg);
+    }
+    100% {
+        transform: rotateX(-180deg);
+    }
+}
+
+@keyframes flipDownBack {
+    0% {
+        transform: rotateX(180deg);
+    }
+    100% {
+        transform: rotateX(0deg);
+    }
+}
