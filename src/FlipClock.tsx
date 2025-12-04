@@ -14,16 +14,18 @@ const calculateMinutesLeft = (): string => {
 
     target.setHours(22, 50, 0, 0);
 
-    if (now.getTime() > target.getTime()) {
+    if (now.getHours() > 22 || (now.getHours() === 22 && now.getMinutes() >= 50)) {
         target.setDate(target.getDate() + 1);
     }
 
-    const diffMs = target.getTime() - now.getTime();
-    const diffMinutes = Math.floor(diffMs / 1000 / 60);
+    const nowMinutes = now.getHours() * 60 + now.getMinutes();
+    const targetMinutes = target.getHours() * 60 + target.getMinutes() + (target.getDate() - now.getDate()) * 24 * 60;
 
+    const diffMinutes = targetMinutes - nowMinutes;
 
     return diffMinutes.toString().padStart(4, '0');
 };
+
 
 
 const FlipUnit: React.FC<FlipUnitProps> = ({digit}) => {
